@@ -1,0 +1,23 @@
+# Maven output
+target/
+
+# Eclipse / Spring Tools
+.settings/
+.classpath
+.project
+.factorypath
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Build and package files
+*.war
+*.jar
+*.log

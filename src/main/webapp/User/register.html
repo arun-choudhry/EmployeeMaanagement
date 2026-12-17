@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register New Employee</title>
+<style>
+	* {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	}
+	body {
+		background-color: #f4f6f9;
+		color: #333;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+	.navbar {
+		background-color: #1e293b;
+		color: #fff;
+		padding: 16px 32px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	}
+	.navbar h1 {
+		font-size: 20px;
+		font-weight: 600;
+	}
+	.back-link {
+		color: #cbd5e1;
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: 500;
+		transition: color 0.2s;
+	}
+	.back-link:hover {
+		color: #fff;
+	}
+	.container {
+		flex: 1;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		padding: 32px 20px;
+	}
+	.form-card {
+		background: #fff;
+		width: 100%;
+		max-width: 500px;
+		padding: 32px;
+		border-radius: 8px;
+		box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+	}
+	.form-card h2 {
+		font-size: 22px;
+		color: #1e293b;
+		margin-bottom: 6px;
+	}
+	.form-card p {
+		font-size: 14px;
+		color: #64748b;
+		margin-bottom: 24px;
+	}
+	.form-group {
+		margin-bottom: 18px;
+	}
+	label {
+		display: block;
+		font-size: 14px;
+		font-weight: 600;
+		color: #334155;
+		margin-bottom: 6px;
+	}
+	input, select {
+		width: 100%;
+		padding: 10px 12px;
+		border: 1px solid #cbd5e1;
+		border-radius: 6px;
+		font-size: 14px;
+		color: #1e293b;
+		transition: border-color 0.2s;
+	}
+	input:focus, select:focus {
+		outline: none;
+		border-color: #2563eb;
+		box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+	}
+	.btn-group {
+		display: flex;
+		gap: 12px;
+		margin-top: 24px;
+	}
+	.btn-submit {
+		flex: 1;
+		background-color: #2563eb;
+		color: #fff;
+		border: none;
+		padding: 12px;
+		border-radius: 6px;
+		font-size: 15px;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background 0.2s;
+	}
+	.btn-submit:hover {
+		background-color: #1d4ed8;
+	}
+	.btn-cancel {
+		background-color: #e2e8f0;
+		color: #475569;
+		text-decoration: none;
+		padding: 12px 20px;
+		border-radius: 6px;
+		font-size: 15px;
+		font-weight: 600;
+		text-align: center;
+		transition: background 0.2s;
+	}
+	.btn-cancel:hover {
+		background-color: #cbd5e1;
+	}
+</style>
+</head>
+<body>
+
+	<div class="navbar">
+		<h1>Employee Management System</h1>
+		<a href="dashboard.jsp" class="back-link">&larr; Back to Dashboard</a>
+	</div>
+
+	<div class="container">
+		<div class="form-card">
+			<h2>Register New Employee</h2>
+			<p>Fill in the details below to add an employee record.</p>
+
+			<form action="Register" method="post">
+				<div class="form-group">
+					<label for="name">Employee Name</label>
+					<input type="text" id="name" name="name" placeholder="e.g. Rahul Sharma" required>
+				</div>
+
+				<div class="form-group">
+					<label for="email">Employee Email</label>
+					<input type="email" id="email" name="email" placeholder="e.g. rahul@company.com" required>
+				</div>
+
+				<div class="form-group">
+					<label for="department">Department</label>
+					<select id="department" name="department" required>
+						<option value="" disabled selected>Select a department</option>
+						<option value="IT">IT</option>
+						<option value="HR">HR</option>
+						<option value="Finance">Finance</option>
+						<option value="Marketing">Marketing</option>
+						<option value="Operations">Operations</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="designation">Designation</label>
+					<input type="text" id="designation" name="designation" placeholder="e.g. Software Engineer" required>
+				</div>
+
+				<div class="form-group">
+					<label for="salary">Salary</label>
+					<input type="number" id="salary" name="salary" step="0.01" min="0" placeholder="e.g. 55000" required>
+				</div>
+
+				<div class="btn-group">
+					<a href="Dashboard" class="btn-cancel">Cancel</a>
+					<button type="submit" class="btn-submit">Register Employee</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+</body>
+</html>
