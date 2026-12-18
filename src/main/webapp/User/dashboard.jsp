@@ -195,7 +195,7 @@
 						<td><%= employee.getDesignation() %></td>
 						<td>&#8377;<%= String.format("%,.2f", employee.getSalary()) %></td>
 						<td class="actions">
-							<form action="Edit" method="post" style="margin: 0;">
+							<form action="Edit" method="get" style="margin: 0;">
 								<input type="hidden" name="id" value="<%= employee.getId() %>">
 								<button type="submit" class="btn-edit">Edit</button>
 							</form>

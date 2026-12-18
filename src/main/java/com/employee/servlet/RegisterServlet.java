@@ -13,9 +13,7 @@ import javax.servlet.http.HttpSession;
 import com.employee.dao.EmployeeDAO;
 import com.employee.model.Employee;
 
-/**
- * Servlet implementation class RegisterServlet
- */
+
 @WebServlet("/Register")
 public class RegisterServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -53,19 +51,19 @@ public class RegisterServlet extends HttpServlet {
 		String designation=request.getParameter("designation");
 		double salary=Double.parseDouble(request.getParameter("salary"));
 		boolean inserted = new EmployeeDAO().addEmployee(new Employee(0, name, email, department, designation, salary));
-		if (inserted) {
-			out.println("<script type=\"text/javascript\">");
-			out.println("alert('Employee Added Successfully !!');");
-			out.println("location='Dashboard';");
-			out.println("</script>");
-			return;
-		} else {
-			out.println("<script type=\"text/javascript\">");
-			out.println("alert('Employee Addition Failed !!');");
-			out.println("location='Register';");
-			out.println("</script>");
-			return;
-		}
+			if (inserted) {
+				out.println("<script type=\"text/javascript\">");
+				out.println("alert('Employee Added Successfully !!');");
+				out.println("location='Dashboard';");
+				out.println("</script>");
+				return;
+			} else {
+				out.println("<script type=\"text/javascript\">");
+				out.println("alert('Employee Addition Failed !!');");
+				out.println("location='Register';");
+				out.println("</script>");
+				return;
+			}
 		}
 	}
 

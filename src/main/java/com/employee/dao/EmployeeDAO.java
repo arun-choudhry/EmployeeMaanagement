@@ -11,6 +11,7 @@ import org.hibernate.cfg.Configuration;
 import com.employee.model.Employee;
 
 public class EmployeeDAO {
+	Transaction transaction = null;
 
     private static final SessionFactory FACTORY = buildSessionFactory();
 
@@ -27,7 +28,6 @@ public class EmployeeDAO {
     }
 
     public boolean addEmployee(Employee employee) {
-        Transaction transaction = null;
         try (Session session = FACTORY.openSession()) {
             transaction = session.beginTransaction();
             session.save(employee);
@@ -44,18 +44,55 @@ public class EmployeeDAO {
 
     public List<Employee> GetAllEmployee() {
         List<Employee> employees = new ArrayList<>();
-        Transaction transaction = null;
         try (Session session = FACTORY.openSession()) {
             transaction = session.beginTransaction();
             employees = session.createQuery("from Employee", Employee.class).list();
             transaction.commit();
-            return employees;
         } catch (Exception e) {
             if (transaction != null) {
                 transaction.rollback();
             }
             e.printStackTrace();
-            return employees;
         }
+        return employees;
     }
+    public Employee getEmployeeeById(int id) {
+        try (Session session = FACTORY.openSession()) {
+            transaction = session.beginTransaction();
+            Employee employee = session.get(Employee.class, id);
+            transaction.commit();
+            return employee;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+        }
+		return null;
+	}
+
+    public boolean updateEmployee(Employee employee) {
+		try(Session session = FACTORY.openSession()) {
+			transaction = session.beginTransaction();
+			session.update(employee);
+			transaction.commit();
+			return  true;
+		} catch (Exception e) {
+		return false;
+		}
+	}
+    public boolean deleteEmployee(int id) {
+		try(Session session = FACTORY.openSession()) {
+			transaction = session.beginTransaction();
+			Employee employee = session.get(Employee.class, id);
+			if (employee!=null) {
+				session.delete(employee);
+				transaction.commit();
+				return  true;
+			}
+			return  false;
+		} catch (Exception e) {
+		return false;
+		}
+	}
 }
